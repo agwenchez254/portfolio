@@ -1,0 +1,38 @@
+import { FadeIn } from "@/components/ui/FadeIn";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { skillCategories } from "@/lib/data";
+
+export function Skills() {
+  return (
+    <section id="skills" aria-label="Technical skills" className="py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <FadeIn>
+          <SectionHeading
+            eyebrow="Toolbox"
+            title="Tech stack & skills"
+            description="Tools I reach for daily, organized by where they sit in the stack."
+          />
+        </FadeIn>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {skillCategories.map((category, index) => (
+            <FadeIn key={category.category} delay={index * 0.05}>
+              <div className="h-full rounded-2xl border border-white/5 bg-surface/60 p-6 backdrop-blur">
+                <h3 className="font-mono text-sm uppercase tracking-widest text-accent">
+                  {category.category}
+                </h3>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <li key={skill} className="rounded-md border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-200">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeIn>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
