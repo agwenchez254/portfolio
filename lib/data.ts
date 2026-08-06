@@ -47,6 +47,17 @@ export type Testimonial = {
   avatarUrl?: string;
 };
 
+export type PricingTier = {
+  id: string;
+  name: string;
+  price: string;
+  billingNote: string;
+  description: string;
+  features: string[];
+  ctaLabel: string;
+  highlighted?: boolean;
+};
+
 export const profile: Profile = {
   name: "Enock Agwera",
   nickName:"Agwenchez",
@@ -65,6 +76,7 @@ export const navLinks: NavLink[] = [
   { label: "Work", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -209,5 +221,66 @@ export const testimonials: Testimonial[] = [
     quote: "Placeholder — paste a third real LinkedIn recommendation here.",
     name: "Add name",
     title: "Add title · Company",
+  },
+];
+
+export const pricingTiers: PricingTier[] = [
+  {
+    id: "audit",
+    name: "Audit & Strategy",
+    price: "$1,500",
+    billingNote: "one-time",
+    description: "A focused technical audit for teams who need clarity before committing to a build.",
+    features: [
+      "Codebase & architecture review",
+      "Security and performance assessment",
+      "Prioritized engineering roadmap",
+      "1 findings walkthrough call",
+    ],
+    ctaLabel: "Book an Audit",
+  },
+  {
+    id: "sprint",
+    name: "Feature Sprint",
+    price: "From $6,000",
+    billingNote: "per sprint",
+    description: "A scoped 2–4 week sprint to design, build, and ship one high-impact feature or integration.",
+    features: [
+      "Dedicated senior engineer",
+      "Daily async progress updates",
+      "One core feature or integration shipped",
+      "Code review and automated tests included",
+      "2 weeks of post-launch support",
+    ],
+    ctaLabel: "Start a Sprint",
+    highlighted: true,
+  },
+  {
+    id: "embedded",
+    name: "Embedded Engineer",
+    price: "From $8,000",
+    billingNote: "per month",
+    description: "Ongoing senior engineering capacity embedded in your team, for sustained product velocity.",
+    features: [
+      "Dedicated hours each week",
+      "Sprint planning & architecture ownership",
+      "Banking, lending & payment integration expertise",
+      "Monthly progress and impact reporting",
+    ],
+    ctaLabel: "Discuss Engagement",
+  },
+  {
+    id: "care",
+    name: "Maintenance & Support",
+    price: "From $500",
+    billingNote: "per month",
+    description: "Lightweight, ongoing coverage to keep an existing product healthy, secure, and up to date.",
+    features: [
+      "Monthly bug triage & fixes",
+      "Dependency and security updates",
+      "Uptime & error monitoring",
+      "Priority email support",
+    ],
+    ctaLabel: "Ask about Care",
   },
 ];
