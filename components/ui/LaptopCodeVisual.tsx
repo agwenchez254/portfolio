@@ -2,20 +2,28 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
+import { profile } from "@/lib/data";
 
-type CodeLine = {
+type TerminalLine = {
   id: string;
-  widthPercent: number;
-  color: string;
+  text: string;
+  className: string;
+  flash?: boolean;
 };
 
-const CODE_LINES: CodeLine[] = [
-  { id: "line-1", widthPercent: 38, color: "var(--color-accent)" },
-  { id: "line-2", widthPercent: 62, color: "#e2e8f0" },
-  { id: "line-3", widthPercent: 28, color: "var(--color-accent-3)" },
-  { id: "line-4", widthPercent: 70, color: "#e2e8f0" },
-  { id: "line-5", widthPercent: 46, color: "var(--color-accent-2)" },
-  { id: "line-6", widthPercent: 20, color: "#e2e8f0" },
+const LINES: TerminalLine[] = [
+  { id: "whoami", text: "$ whoami", className: "text-accent" },
+  { id: "nickname", text: profile.nickName, className: "text-slate-300" },
+  { id: "init", text: `$ ./init-portfolio.sh --name "${profile.name}"`, className: "text-accent" },
+  { id: "loaded", text: "✓ Profile loaded", className: "text-slate-300" },
+  { id: "role", text: `✓ Role: ${profile.role}`, className: "text-slate-300" },
+  { id: "experience", text: "✓ Experience: 6+ years", className: "text-accent-3", flash: true },
+  {
+    id: "stack",
+    text: "✓ Stack: React · Next.js · Angular · Node.js · TypeScript",
+    className: "text-accent-2",
+  },
+  { id: "status", text: `✓ Status: ${profile.availability}`, className: "text-slate-300" },
 ];
 
 export function LaptopCodeVisual() {
@@ -40,23 +48,38 @@ export function LaptopCodeVisual() {
             <span className="h-2.5 w-2.5 rounded-full bg-green-500/80" />
           </div>
 
-          <div className="space-y-2.5">
-            {CODE_LINES.map((line, index) => (
-              <div key={line.id} className="h-2 rounded-full bg-white/5">
-                <motion.div
-                  className="h-full rounded-full"
-                  style={{ backgroundColor: line.color }}
-                  initial={{ width: shouldReduceMotion ? `${line.widthPercent}%` : "0%" }}
-                  animate={{ width: isInView || shouldReduceMotion ? `${line.widthPercent}%` : "0%" }}
-                  transition={{ duration: 0.5, delay: index * 0.12, ease: "easeOut" }}
-                />
-              </div>
+          <div className="space-y-1.5 font-mono text-[11px] leading-relaxed sm:text-xs">
+            {LINES.map((line, index) => (
+              <motion.div
+                key={line.id}
+                className={line.className}
+                initial={{ opacity: shouldReduceMotion ? 1 : 0, x: shouldReduceMotion ? 0 : -8 }}
+                animate={
+                  isInView || shouldReduceMotion
+                    ? line.flash
+                      ? { opacity: [0, 1, 0.4, 1], x: 0 }
+                      : { opacity: 1, x: 0 }
+                    : { opacity: 0, x: -8 }
+                }
+                transition={
+                  line.flash
+                    ? { duration: 1.6, delay: index * 0.35, repeat: Infinity, repeatDelay: 1.2 }
+                    : { duration: 0.4, delay: index * 0.35, ease: "easeOut" }
+                }
+              >
+                {line.text}
+              </motion.div>
             ))}
             {!shouldReduceMotion ? (
               <motion.span
-                className="inline-block h-4 w-1.5 bg-accent"
+                className="inline-block h-3 w-1.5 bg-accent"
                 animate={{ opacity: [1, 1, 0, 0] }}
-                transition={{ duration: 1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
+                transition={{
+                  duration: 1,
+                  repeat: Infinity,
+                  times: [0, 0.5, 0.5, 1],
+                  delay: LINES.length * 0.35,
+                }}
               />
             ) : null}
           </div>

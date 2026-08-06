@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { SamuraiReveal } from "@/components/ui/SamuraiReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { testimonials } from "@/lib/data";
 
@@ -52,13 +51,11 @@ export function Testimonials() {
   return (
     <section id="testimonials" aria-label="Recommendations" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <SamuraiReveal>
-          <SectionHeading
-            eyebrow="Recommendations"
-            title="What colleagues say"
-            description="A few words from people I've shipped banking and lending platforms with."
-          />
-        </SamuraiReveal>
+        <SectionHeading
+          eyebrow="Recommendations"
+          title="What colleagues say"
+          description="A few words from people I've shipped banking and lending platforms with."
+        />
 
         <FadeIn delay={0.1}>
           <div

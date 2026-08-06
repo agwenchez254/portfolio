@@ -39,6 +39,16 @@ export type NavLink = {
   href: string;
 };
 
+export type SideProject = {
+  id: string;
+  title: string;
+  description: string;
+  tags: string[];
+  highlights: string[];
+  liveUrl: string;
+  imageSrc: string;
+};
+
 export type Testimonial = {
   id: string;
   quote: string;
@@ -129,6 +139,93 @@ export const projects: Project[] = [
       "Seamless frontend-backend communication across seven service areas",
     ],
     githubUrl: "https://github.com/agwenchez",
+  },
+];
+
+export const sideProjects: SideProject[] = [
+  {
+    id: "siteinspect",
+    title: "SiteInspect — Construction QA Platform",
+    description:
+      "A quality-assurance platform for construction teams to run, track, and document site inspections without the paperwork.",
+    tags: ["React", "Dashboards", "Workflow Automation"],
+    highlights: [
+      "GPS-validated, geofenced site inspections",
+      "Automated report generation with real-time activity tracking",
+      "Centralized dashboard across multiple active sites",
+    ],
+    liveUrl: "https://site-smart-report.lovable.app",
+    imageSrc: "/side-projects/site-smart-report.png",
+  },
+  {
+    id: "majiconnect",
+    title: "MajiConnect — Water Delivery Marketplace",
+    description:
+      "A marketplace connecting Kenyan households and businesses with vetted water vendors, from bottled water to bulk tanker delivery.",
+    tags: ["Marketplace", "M-Pesa", "Logistics"],
+    highlights: [
+      "Real-time order tracking from confirmation to doorstep",
+      "M-Pesa & card checkout with subscription plans",
+      "Vendor network spanning 47 counties",
+    ],
+    liveUrl: "https://crystalfreshwater.lovable.app",
+    imageSrc: "/side-projects/crystalfreshwater.png",
+  },
+  {
+    id: "lumiere",
+    title: "Lumière — Luxury Beauty E-Commerce",
+    description:
+      "A premium beauty storefront built to make clean, ethically-sourced skincare and fragrance feel as luxurious as the products themselves.",
+    tags: ["E-Commerce", "UI/UX", "Next.js"],
+    highlights: [
+      "Curated shop-by-category browsing experience",
+      "Personalized gifting flow with live preview",
+      "Membership program for early product launches",
+    ],
+    liveUrl: "https://celebritybrands.lovable.app",
+    imageSrc: "/side-projects/celebritybrands.png",
+  },
+  {
+    id: "freshfold",
+    title: "FreshFold — On-Demand Laundry Service",
+    description:
+      "A booking platform for a door-to-door laundry service, taking customers from \"schedule a pickup\" to \"clean clothes delivered\" in a few taps.",
+    tags: ["Booking Flow", "Service Business", "React"],
+    highlights: [
+      "Instant online booking with flexible time slots",
+      "Transparent per-service pricing across wash & fold, dry cleaning, and ironing",
+      "Built-in promo codes and a satisfaction-guarantee message",
+    ],
+    liveUrl: "https://ngaralaundry.lovable.app",
+    imageSrc: "/side-projects/ngaralaundry.png",
+  },
+  {
+    id: "safariride",
+    title: "SafariRide — Car Rental Platform",
+    description:
+      "A car-hire platform for tourists, business travelers, and locals across Kenya, covering everything from airport transfers to safari 4x4s.",
+    tags: ["Booking Flow", "Travel Tech", "React"],
+    highlights: [
+      "Live search across self-drive, chauffeur, and safari fleets",
+      "Airport pickup/drop-off across major Kenyan cities",
+      "M-Pesa, card, and bank-transfer payments",
+    ],
+    liveUrl: "https://digitalsafaris.lovable.app",
+    imageSrc: "/side-projects/digitalsafaris.png",
+  },
+  {
+    id: "marketo",
+    title: "Marketo — Multi-Vendor Marketplace",
+    description:
+      "A marketplace connecting independent sellers and shoppers, with a single unified checkout across vendors for handcrafted, vintage, and everyday goods.",
+    tags: ["Marketplace", "E-Commerce", "Next.js"],
+    highlights: [
+      "50,000+ products across six categories, one unified checkout",
+      "Dedicated seller storefronts and onboarding resources",
+      "Bank-level secure payments with order tracking",
+    ],
+    liveUrl: "https://go-get-goodies.lovable.app",
+    imageSrc: "/side-projects/go-get-goodies.png",
   },
 ];
 

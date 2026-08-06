@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { FadeIn } from "@/components/ui/FadeIn";
-import { SamuraiReveal } from "@/components/ui/SamuraiReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 import { pricingTiers } from "@/lib/data";
@@ -9,13 +8,11 @@ export function Pricing() {
   return (
     <section id="pricing" aria-label="Engagement packages" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <SamuraiReveal>
-          <SectionHeading
-            eyebrow="Engagement Packages"
-            title="Ways to work together"
-            description="Scoped engagements built around how banking and fintech teams actually ship — pick what fits, or talk it through first."
-          />
-        </SamuraiReveal>
+        <SectionHeading
+          eyebrow="Engagement Packages"
+          title="Ways to work together"
+          description="Scoped engagements built around how banking and fintech teams actually ship — pick what fits, or talk it through first."
+        />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-4">
           {pricingTiers.map((tier, index) => (
