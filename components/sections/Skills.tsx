@@ -1,11 +1,14 @@
 import { FadeIn } from "@/components/ui/FadeIn";
+import { FloatingTechBadges } from "@/components/ui/FloatingTechBadges";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { skillCategories } from "@/lib/data";
 
 export function Skills() {
   return (
-    <section id="skills" aria-label="Technical skills" className="py-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="skills" aria-label="Technical skills" className="relative py-24">
+      <FloatingTechBadges />
+
+      <div className="relative mx-auto max-w-6xl px-6">
         <FadeIn>
           <SectionHeading
             eyebrow="Toolbox"

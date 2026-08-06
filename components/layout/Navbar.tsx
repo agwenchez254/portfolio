@@ -12,7 +12,7 @@ export function Navbar() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-background/70 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="Primary">
         <a href="#top" className="font-mono text-sm font-semibold text-slate-100">
-          alex<span className="text-accent">.</span>dev
+          enock<span className="text-accent">.</span>dev
         </a>
 
         <ul className="hidden items-center gap-8 sm:flex">

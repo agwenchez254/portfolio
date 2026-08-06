@@ -1,6 +1,7 @@
 import { Mail } from "lucide-react";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { FloatingShapes } from "@/components/ui/FloatingShapes";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { profile } from "@/lib/data";
 
@@ -9,8 +10,10 @@ export function Hero() {
     <section id="top" aria-label="Introduction" className="relative flex min-h-screen items-center overflow-hidden pt-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_color-mix(in_srgb,var(--color-accent)_18%,transparent),_transparent_60%)]"
       />
+
+      {/* <FloatingShapes /> */}
 
       <div className="relative mx-auto max-w-4xl px-6 text-center">
         <FadeIn>
@@ -18,7 +21,7 @@ export function Hero() {
         </FadeIn>
 
         <FadeIn delay={0.1}>
-          <h1 className="mt-8 text-4xl font-semibold tracking-tight text-slate-50 sm:text-6xl">
+          <h1 className="mt-8  bg-clip-text text-4xl font-semibold tracking-tight text-white sm:text-6xl">
             {profile.tagline}
           </h1>
         </FadeIn>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Orbitron } from "next/font/google";
+import { CursorRipple } from "@/components/ui/CursorRipple";
+import { CursorTrail } from "@/components/ui/CursorTrail";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,21 +9,26 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = Orbitron({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  weight: ["500", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Alex Rivera — Senior Full-Stack Engineer",
+  title: "Enock Agwera — Senior Full-Stack Engineer",
   description:
-    "Portfolio of Alex Rivera, a Senior Full-Stack Engineer specializing in React, Next.js, TypeScript, and Node.js.",
+    "Portfolio of Enock Agwera, a Senior Full-Stack Engineer specializing in React, Next.js, Angular, TypeScript, and Node.js — with a focus on digital banking and lending platforms.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        <CursorRipple />
+        <CursorTrail />
+      </body>
     </html>
   );
 }

@@ -16,8 +16,8 @@ export type Project = {
   description: string;
   tags: string[];
   metrics: string[];
-  liveUrl: string;
-  githubUrl: string;
+  liveUrl?: string;
+  githubUrl?: string;
 };
 
 export type SkillCategory = {
@@ -38,16 +38,24 @@ export type NavLink = {
   href: string;
 };
 
+export type Testimonial = {
+  id: string;
+  quote: string;
+  name: string;
+  title: string;
+  avatarUrl?: string;
+};
+
 export const profile: Profile = {
-  name: "Alex Rivera",
+  name: "Enock Agwera",
   role: "Senior Full-Stack Engineer",
   tagline:
-    "I build fast, accessible web products end-to-end — from Postgres schemas to pixel-perfect UI.",
-  bio: "Senior full-stack engineer with 7+ years shipping production React, Next.js, and Node.js systems for high-growth startups. I care about performance budgets, clean data models, and interfaces that feel instant.",
+    "I build resilient, high-traffic systems that bridge banking infrastructure with real user outcomes.",
+  bio: "I love to build websites. Love at first site.",
   availability: "Open to opportunities",
-  email: "alex.rivera@example.com",
-  github: "https://github.com/alexrivera",
-  linkedin: "https://linkedin.com/in/alexrivera",
+  email: "agweraenock76@gmail.com",
+  github: "https://github.com/agwenchez",
+  linkedin: "https://linkedin.com/in/Enock-Agwera",
   resumeUrl: "/resume.pdf",
 };
 
@@ -60,114 +68,144 @@ export const navLinks: NavLink[] = [
 
 export const projects: Project[] = [
   {
-    id: "orbit",
-    title: "Orbit — Realtime Ops Dashboard",
+    id: "bnpl",
+    title: "Buy Now Pay Later — I&M Bank Digital Lending",
     description:
-      "A multi-tenant operations dashboard streaming live metrics to on-call teams, replacing a legacy polling system prone to stale data.",
-    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "WebSockets"],
+      "Led the frontend rollout of a Buy Now Pay Later product on the Backbase platform, designing a versatile payment interface for a live retail banking customer base.",
+    tags: ["Backbase", "TypeScript", "Angular", "RxJS", "REST APIs"],
     metrics: [
-      "40% faster time-to-detect incidents",
-      "12k+ daily active users",
-      "99.95% uptime over 12 months",
+      "35% increase in transaction completion rates",
+      "Rolled out across four digital lending modules",
+      "Consistent with Backbase design standards across a stable, maintained codebase",
     ],
-    liveUrl: "https://orbit.example.com",
-    githubUrl: "https://github.com/alexrivera/orbit",
   },
   {
-    id: "ledger",
-    title: "Ledger — Expense Automation API",
+    id: "unsecured-lending",
+    title: "Unsecured Personal Loan Platform",
     description:
-      "A NestJS service that ingests receipts, extracts line items via OCR, and reconciles them against corporate card feeds automatically.",
-    tags: ["NestJS", "PostgreSQL", "Prisma", "Docker", "Redis"],
+      "Built the frontend for a short-term, collateral-free lending product, simplifying the loan application journey and widening customer access to credit.",
+    tags: ["Backbase", "JavaScript", "TypeScript", "UX Design"],
     metrics: [
-      "70% reduction in manual reconciliation time",
-      "50k+ receipts processed monthly",
-      "Sub-200ms p95 API latency",
+      "22% increase in navigation efficiency across lending screens",
+      "Reduced friction across the full loan application flow",
+      "Delivered in close collaboration with backend teams and product managers",
     ],
-    liveUrl: "https://ledger.example.com",
-    githubUrl: "https://github.com/alexrivera/ledger",
   },
   {
-    id: "driftboard",
-    title: "Driftboard — Cross-Platform Habit Tracker",
+    id: "branch-analytics",
+    title: "Branch Performance & Reporting Dashboards",
     description:
-      "A React Native + Expo app with offline-first sync, built for a 3-person startup that needed iOS and Android from one codebase.",
-    tags: ["React Native", "Expo", "TypeScript", "Mobile"],
+      "Dynamic dashboards and visualization tooling that let branch managers monitor sales performance in real time and make data-driven decisions.",
+    tags: ["React", "Data Visualization", "Dashboard Development", "REST APIs"],
     metrics: [
-      "4.8★ average rating across 2k+ reviews",
-      "Offline-first sync with zero data-loss reports",
-      "Shipped iOS + Android from a single codebase in 10 weeks",
+      "45% reduction in time to produce leadership reports",
+      "Linked 50+ branch locations via shared communication interfaces",
+      "Data-informed UI prioritization from ongoing branch-level analysis",
     ],
-    liveUrl: "https://driftboard.example.com",
-    githubUrl: "https://github.com/alexrivera/driftboard",
   },
   {
-    id: "fieldkit",
-    title: "FieldKit — Design System & Component Library",
+    id: "afya-kwanza",
+    title: "Afya Kwanza — USSD Health Insurance Platform",
     description:
-      "An internal design system and Storybook-documented component library adopted across five product teams.",
-    tags: ["React", "TypeScript", "Tailwind CSS", "Storybook"],
+      "A health insurance platform with USSD capabilities built for workers in the transport sector, with RESTful endpoints connecting frontend modules to backend services across seven functional areas.",
+    tags: ["Node.js", "REST Services", "USSD", "M-Pesa", "CI/CD"],
     metrics: [
-      "5 product teams onboarded in one quarter",
-      "30% reduction in new-feature UI review cycles",
-      "120+ documented, accessible components",
+      "Integrated three payment gateways, including M-Pesa and banking APIs",
+      "Containerized CI/CD workflow that cut manual deployment steps",
+      "Seamless frontend-backend communication across seven service areas",
     ],
-    liveUrl: "https://fieldkit.example.com",
-    githubUrl: "https://github.com/alexrivera/fieldkit",
+    githubUrl: "https://github.com/agwenchez",
   },
 ];
 
 export const skillCategories: SkillCategory[] = [
   {
     category: "Frontend",
-    skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    skills: ["React", "Next.js", "Angular", "TypeScript", "JavaScript", "React Native", "HTML", "CSS"],
   },
   {
     category: "Backend",
-    skills: ["Node.js", "NestJS", "PostgreSQL", "Prisma", "Redis"],
+    skills: ["Node.js", "REST Services", "API Integration", "API Security", "Payment Integration"],
   },
   {
-    category: "Mobile / Cross-Platform",
-    skills: ["React Native", "Expo", "iOS", "Android"],
+    category: "Data & Storage",
+    skills: ["PostgreSQL", "MySQL", "MongoDB", "Database Design"],
   },
   {
-    category: "DevOps & Tools",
-    skills: ["Docker", "GitHub Actions", "Vercel", "AWS", "Terraform"],
+    category: "Cloud & DevOps",
+    skills: ["Docker", "CI/CD Pipelines", "Microservices", "Container Orchestration", "Cloud Deployment"],
   },
 ];
 
 export const experience: ExperienceEntry[] = [
   {
-    id: "nimbus",
-    role: "Senior Full-Stack Engineer",
-    company: "Nimbus Health",
-    dateRange: "2023 — Present",
+    id: "finsense",
+    role: "Senior Full Stack Engineer",
+    company: "Finsense Africa",
+    dateRange: "Mar 2025 — Oct 2025",
     achievements: [
-      "Led migration from a legacy PHP monolith to a Next.js + NestJS architecture, cutting median page load from 3.1s to 900ms",
-      "Designed the core Postgres schema and Prisma data layer now serving 200k+ monthly active patients",
-      "Mentored 4 mid-level engineers through a structured pairing and code-review rotation",
+      "Directed full-cycle development of critical banking functionality across frontend and backend, contributing to a 30% boost in platform efficiency and transaction throughput",
+      "Enhanced backend infrastructure and optimized database queries, cutting average load times by 20%",
+      "Integrated external APIs and payment services, broadening platform functionality and transaction flow",
+      "Sustained 99% system uptime through active monitoring and rapid incident handling",
     ],
   },
   {
-    id: "brightpath",
-    role: "Full-Stack Engineer",
-    company: "Brightpath Labs",
-    dateRange: "2020 — 2023",
+    id: "im-bank-lending",
+    role: "Senior Frontend Developer, Digital Lending",
+    company: "I&M Bank Limited",
+    dateRange: "Apr 2024 — Mar 2025",
     achievements: [
-      "Built the company's first realtime notifications system (WebSockets + Redis pub/sub), reaching 99.9% delivery reliability",
-      "Reduced CI pipeline time from 22 minutes to 7 minutes by parallelizing test suites and caching dependencies",
-      "Shipped a self-serve billing dashboard that cut support tickets related to invoicing by 35%",
+      "Built the frontend for a short-term lending product on Backbase, simplifying the loan application experience",
+      "Led the frontend rollout of a Buy Now Pay Later solution, raising transaction completion rates by 35%",
+      "Delivered improvements across lending screens, increasing navigation efficiency by 22%",
+      "Implemented enhancements across four digital lending modules while keeping codebases stable and maintainable",
     ],
   },
   {
-    id: "fieldnote",
-    role: "Frontend Engineer",
-    company: "Fieldnote",
-    dateRange: "2018 — 2020",
+    id: "im-bank-analytics",
+    role: "Senior Frontend Developer, Advanced Analytics",
+    company: "I&M Bank Limited",
+    dateRange: "Apr 2022 — Mar 2024",
     achievements: [
-      "Rebuilt the marketing site and onboarding flow in React, improving signup conversion by 18%",
-      "Introduced automated accessibility testing (axe-core) into CI, catching regressions before release",
-      "Partnered with design to establish the company's first component library",
+      "Built dynamic dashboards and visualization tools for branch managers to monitor sales performance",
+      "Developed communication interfaces linking 50+ branch locations, strengthening sales network coordination",
+      "Designed reporting interfaces for senior leadership, cutting report production time by 45%",
     ],
+  },
+  {
+    id: "mediapal",
+    role: "Full Stack Developer",
+    company: "Mediapal Limited",
+    dateRange: "Feb 2020 — Dec 2021",
+    achievements: [
+      "Built Afya Kwanza, a USSD-enabled health insurance platform for workers in the transport sector",
+      "Integrated three payment gateways, including M-Pesa and banking APIs, for a SACCO member system",
+      "Implemented a CI/CD workflow for containerized applications, improving deployment speed",
+      "Revamped the company website, driving a 20% increase in traffic through improved UX",
+    ],
+  },
+];
+
+// TODO: replace with real recommendations copied from
+// https://www.linkedin.com/in/enock-agwera-863595181/ (quote, name, title).
+export const testimonials: Testimonial[] = [
+  {
+    id: "placeholder-1",
+    quote: "Placeholder — paste a real LinkedIn recommendation here.",
+    name: "Add name",
+    title: "Add title · Company",
+  },
+  {
+    id: "placeholder-2",
+    quote: "Placeholder — paste a second real LinkedIn recommendation here.",
+    name: "Add name",
+    title: "Add title · Company",
+  },
+  {
+    id: "placeholder-3",
+    quote: "Placeholder — paste a third real LinkedIn recommendation here.",
+    name: "Add name",
+    title: "Add title · Company",
   },
 ];

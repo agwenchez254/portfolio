@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/ui/icons";
 import type { Project } from "@/lib/data";
@@ -8,7 +11,11 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="flex h-full flex-col rounded-2xl border border-white/5 bg-surface/60 p-6 backdrop-blur transition-colors hover:border-accent/40">
+    <motion.article
+      whileHover={{ y: -6 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      className="flex h-full flex-col rounded-2xl border border-white/5 bg-surface/60 p-6 backdrop-blur transition-colors hover:border-accent/40"
+    >
       <h3 className="text-lg font-semibold text-slate-50">{project.title}</h3>
       <p className="mt-2 text-sm text-slate-400">{project.description}</p>
 
@@ -31,24 +38,30 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ))}
       </ul>
 
-      <div className="mt-6 flex gap-4 pt-2 text-sm font-medium">
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-accent hover:underline"
-        >
-          Live Demo <ExternalLink size={14} />
-        </a>
-        <a
-          href={project.githubUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-slate-300 hover:text-accent"
-        >
-          Code <GithubIcon size={14} />
-        </a>
-      </div>
-    </article>
+      {(project.liveUrl || project.githubUrl) && (
+        <div className="mt-6 flex gap-4 pt-2 text-sm font-medium">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-accent hover:underline"
+            >
+              Live Demo <ExternalLink size={14} />
+            </a>
+          )}
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-accent"
+            >
+              Code <GithubIcon size={14} />
+            </a>
+          )}
+        </div>
+      )}
+    </motion.article>
   );
 }

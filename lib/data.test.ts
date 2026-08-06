@@ -14,8 +14,12 @@ describe("content data", () => {
       expect(project.title.length).toBeGreaterThan(0);
       expect(project.tags.length).toBeGreaterThan(0);
       expect(project.metrics.length).toBeGreaterThan(0);
-      expect(project.liveUrl).toMatch(/^https?:\/\//);
-      expect(project.githubUrl).toMatch(/^https?:\/\//);
+      if (project.liveUrl) {
+        expect(project.liveUrl).toMatch(/^https?:\/\//);
+      }
+      if (project.githubUrl) {
+        expect(project.githubUrl).toMatch(/^https?:\/\//);
+      }
     });
   });
 
@@ -24,8 +28,8 @@ describe("content data", () => {
     expect(categoryNames).toEqual([
       "Frontend",
       "Backend",
-      "Mobile / Cross-Platform",
-      "DevOps & Tools",
+      "Data & Storage",
+      "Cloud & DevOps",
     ]);
   });
 
