@@ -70,16 +70,16 @@ export function Testimonials() {
             {loopItems.map((testimonial, i) => (
               <figure
                 key={`${testimonial.id}-${i}`}
-                className="w-[85vw] shrink-0 rounded-2xl border border-white/5 bg-surface/60 p-8 backdrop-blur sm:w-[26rem]"
+                className="w-[85vw] shrink-0 rounded-2xl border border-border bg-surface/60 p-8 backdrop-blur sm:w-[26rem]"
               >
-                <blockquote className="text-lg leading-relaxed text-slate-200">
+                <blockquote className="text-lg leading-relaxed text-foreground">
                   &ldquo;{testimonial.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3">
                   <Avatar name={testimonial.name} src={testimonial.avatarUrl} />
                   <div>
-                    <p className="font-semibold text-slate-50">{testimonial.name}</p>
-                    <p className="text-sm text-slate-400">{testimonial.title}</p>
+                    <p className="font-semibold text-foreground">{testimonial.name}</p>
+                    <p className="text-sm text-foreground-muted">{testimonial.title}</p>
                   </div>
                 </figcaption>
               </figure>

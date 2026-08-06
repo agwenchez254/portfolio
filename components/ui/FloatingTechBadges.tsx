@@ -42,7 +42,7 @@ export function FloatingTechBadges() {
         <motion.div
           key={token.id}
           data-testid="floating-tech-badge"
-          className="absolute flex items-center justify-center rounded-full border border-white/5 bg-surface/30 p-1.5 backdrop-blur-sm"
+          className="absolute flex items-center justify-center rounded-full border border-border bg-surface/30 p-1.5 backdrop-blur-sm"
           style={{ top: token.top, left: token.left, right: token.right }}
           animate={shouldReduceMotion ? undefined : { y: [0, -14, 0] }}
           transition={{
