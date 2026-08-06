@@ -37,42 +37,69 @@ export function SamuraiScrollWidget() {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
 
-  const rotateY = useTransform(scrollYProgress, [0, 1], [-22, 22]);
-  const bob = useTransform(scrollYProgress, [0, 0.5, 1], [0, -10, 0]);
+  const rotateY = useTransform(scrollYProgress, [0, 1], [-26, 26]);
   const swordSwing = useTransform(scrollYProgress, [0, 0.06, 0.14, 1], [-14, 14, -6, 6]);
 
   return (
     <div
       data-testid="samurai-scroll-widget"
       aria-hidden="true"
-      className="pointer-events-none fixed bottom-6 right-4 z-40 hidden opacity-60 sm:block md:bottom-8 md:right-8"
+      className="pointer-events-none fixed bottom-6 right-4 z-40 hidden sm:block md:bottom-8 md:right-8"
       style={{ perspective: 800 }}
     >
       <motion.div
-        className="relative h-24 w-24 text-slate-900 md:h-32 md:w-32"
-        style={
-          shouldReduceMotion
-            ? undefined
-            : { rotateY, y: bob, transformStyle: "preserve-3d" }
-        }
+        className="relative h-24 w-24 md:h-32 md:w-32"
+        animate={shouldReduceMotion ? undefined : { y: [0, -8, 0] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
       >
-        <svg viewBox="0 0 100 140" className="h-full w-full drop-shadow-[0_0_10px_rgba(0,0,0,0.35)]">
-          <path d="M30 18 Q50 4 70 18 L66 26 Q50 16 34 26 Z" fill="currentColor" />
-          <rect x="48" y="4" width="4" height="12" fill="currentColor" />
-          <circle cx="50" cy="30" r="12" fill="currentColor" />
-          <path d="M34 42 L66 42 L78 130 L22 130 Z" fill="currentColor" />
-          <rect x="30" y="80" width="40" height="6" fill="var(--color-accent)" opacity="0.85" />
-          <path d="M62 48 L82 30 L88 36 L70 56 Z" fill="currentColor" />
-          <motion.g style={shouldReduceMotion ? undefined : { rotate: swordSwing }}>
+        <motion.div
+          className="h-full w-full opacity-90 drop-shadow-[0_0_16px_var(--color-accent)]"
+          style={shouldReduceMotion ? undefined : { rotateY, transformStyle: "preserve-3d" }}
+        >
+          <svg viewBox="0 0 100 140" className="h-full w-full">
+            <defs>
+              <linearGradient id="samurai-robe" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1f2937" />
+                <stop offset="100%" stopColor="#0b0f19" />
+              </linearGradient>
+              <linearGradient id="samurai-blade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="var(--color-accent-3)" />
+                <stop offset="100%" stopColor="var(--color-accent)" />
+              </linearGradient>
+            </defs>
+
+            <path d="M28 18 Q50 2 72 18 L67 27 Q50 15 33 27 Z" fill="#111827" stroke="var(--color-accent)" strokeWidth="1.2" />
+            <rect x="47" y="2" width="6" height="14" rx="2" fill="var(--color-accent)" />
+            <circle cx="50" cy="31" r="13" fill="#1f2937" stroke="var(--color-accent)" strokeWidth="1" />
+            <rect x="42" y="30" width="16" height="3" rx="1.5" fill="var(--color-accent)" opacity="0.85" />
+            <path d="M32 44 L68 44 L80 132 L20 132 Z" fill="url(#samurai-robe)" stroke="rgba(255,255,255,0.08)" />
+            <rect x="28" y="82" width="44" height="7" rx="2" fill="url(#samurai-blade)" />
             <path
-              d="M84 8 L92 16 L58 62 L52 56 Z"
+              d="M40 92 L36 130 M50 92 L50 130 M60 92 L64 130"
+              stroke="rgba(255,255,255,0.08)"
+              strokeWidth="1.5"
               fill="none"
-              stroke="var(--color-accent)"
-              strokeWidth="3"
-              strokeLinejoin="round"
             />
-          </motion.g>
-        </svg>
+            <path d="M60 50 L80 32 L87 38 L69 58 Z" fill="#1f2937" stroke="var(--color-accent)" strokeWidth="1" />
+
+            <motion.g style={shouldReduceMotion ? undefined : { rotate: swordSwing }}>
+              <path
+                d="M85 6 L94 14 L58 62 L50 55 Z"
+                fill="url(#samurai-blade)"
+                stroke="#ffffff"
+                strokeWidth="0.5"
+                strokeLinejoin="round"
+              />
+              <rect x="46" y="52" width="12" height="5" rx="2" fill="#1f2937" transform="rotate(45 52 54)" />
+              <motion.path
+                d="M85 6 L94 14 L58 62 L50 55 Z"
+                fill="rgba(255,255,255,0.9)"
+                animate={shouldReduceMotion ? undefined : { opacity: [0, 0, 0.6, 0] }}
+                transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 1.4, ease: "easeInOut" }}
+              />
+            </motion.g>
+          </svg>
+        </motion.div>
 
         {!shouldReduceMotion &&
           CODE_GLYPHS.map((glyph) => (

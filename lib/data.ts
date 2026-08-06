@@ -1,5 +1,6 @@
 export type Profile = {
   name: string;
+  nickName:string;
   role: string;
   tagline: string;
   bio: string;
@@ -48,6 +49,7 @@ export type Testimonial = {
 
 export const profile: Profile = {
   name: "Enock Agwera",
+  nickName:"Agwenchez",
   role: "Senior Full-Stack Engineer",
   tagline:
     "I build resilient, high-traffic systems that bridge banking infrastructure with real user outcomes.",

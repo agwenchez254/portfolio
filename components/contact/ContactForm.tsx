@@ -57,8 +57,8 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div role="status" className="rounded-2xl border border-accent/30 bg-surface/60 p-8 text-center">
-        <p className="text-lg font-semibold text-slate-50">Message sent.</p>
-        <p className="mt-2 text-sm text-slate-400">Thanks for reaching out — I&apos;ll get back to you soon.</p>
+        <p className="text-lg font-semibold text-foreground">Message sent.</p>
+        <p className="mt-2 text-sm text-foreground-muted">Thanks for reaching out — I&apos;ll get back to you soon.</p>
       </div>
     );
   }
@@ -66,7 +66,7 @@ export function ContactForm() {
   return (
     <form noValidate onSubmit={handleSubmit} className="space-y-6">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-slate-300">
+        <label htmlFor="name" className="block text-sm font-medium text-foreground-muted">
           Name
         </label>
         <input
@@ -78,7 +78,7 @@ export function ContactForm() {
           onBlur={() => handleBlur("name")}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "name-error" : undefined}
-          className="mt-2 w-full rounded-md border border-white/10 bg-surface/60 px-4 py-2.5 text-slate-100 outline-none focus-visible:border-accent"
+          className="mt-2 w-full rounded-md border border-border-strong bg-surface/60 px-4 py-2.5 text-foreground outline-none focus-visible:border-accent"
         />
         {errors.name ? (
           <p id="name-error" className="mt-1.5 text-sm text-red-400">
@@ -88,7 +88,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-slate-300">
+        <label htmlFor="email" className="block text-sm font-medium text-foreground-muted">
           Email
         </label>
         <input
@@ -100,7 +100,7 @@ export function ContactForm() {
           onBlur={() => handleBlur("email")}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "email-error" : undefined}
-          className="mt-2 w-full rounded-md border border-white/10 bg-surface/60 px-4 py-2.5 text-slate-100 outline-none focus-visible:border-accent"
+          className="mt-2 w-full rounded-md border border-border-strong bg-surface/60 px-4 py-2.5 text-foreground outline-none focus-visible:border-accent"
         />
         {errors.email ? (
           <p id="email-error" className="mt-1.5 text-sm text-red-400">
@@ -110,7 +110,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm font-medium text-slate-300">
+        <label htmlFor="message" className="block text-sm font-medium text-foreground-muted">
           Message
         </label>
         <textarea
@@ -122,7 +122,7 @@ export function ContactForm() {
           onBlur={() => handleBlur("message")}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : undefined}
-          className="mt-2 w-full rounded-md border border-white/10 bg-surface/60 px-4 py-2.5 text-slate-100 outline-none focus-visible:border-accent"
+          className="mt-2 w-full rounded-md border border-border-strong bg-surface/60 px-4 py-2.5 text-foreground outline-none focus-visible:border-accent"
         />
         {errors.message ? (
           <p id="message-error" className="mt-1.5 text-sm text-red-400">

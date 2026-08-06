@@ -14,10 +14,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className="flex h-full flex-col rounded-2xl border border-white/5 bg-surface/60 p-6 backdrop-blur transition-colors hover:border-accent/40"
+      className="flex h-full flex-col rounded-2xl border border-border bg-surface/60 p-6 backdrop-blur transition-colors hover:border-accent/40"
     >
-      <h3 className="text-lg font-semibold text-slate-50">{project.title}</h3>
-      <p className="mt-2 text-sm text-slate-400">{project.description}</p>
+      <h3 className="text-lg font-semibold text-foreground">{project.title}</h3>
+      <p className="mt-2 text-sm text-foreground-muted">{project.description}</p>
 
       <ul className="mt-4 flex flex-wrap gap-2" aria-label={`Technologies used in ${project.title}`}>
         {project.tags.map((tag) => (
@@ -27,7 +27,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ))}
       </ul>
 
-      <ul className="mt-4 space-y-1 text-sm text-slate-300">
+      <ul className="mt-4 space-y-1 text-sm text-foreground-muted">
         {project.metrics.map((metric) => (
           <li key={metric} className="flex gap-2">
             <span aria-hidden="true" className="text-accent">
@@ -55,7 +55,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-accent"
+              className="inline-flex items-center gap-1.5 text-foreground-muted hover:text-accent"
             >
               Code <GithubIcon size={14} />
             </a>

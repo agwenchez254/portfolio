@@ -14,7 +14,7 @@ export function Experience() {
           />
         </FadeIn>
 
-        <ol className="mt-12 space-y-10 border-l border-white/10 pl-8">
+        <ol className="mt-12 space-y-10 border-l border-border-strong pl-8">
           {experience.map((entry, index) => (
             <FadeIn key={entry.id} delay={index * 0.05}>
               <li className="relative">
@@ -23,10 +23,10 @@ export function Experience() {
                   className="absolute -left-[2.35rem] top-1.5 h-3 w-3 rounded-full border-2 border-accent bg-background"
                 />
                 <p className="font-mono text-xs uppercase tracking-widest text-accent">{entry.dateRange}</p>
-                <h3 className="mt-1 text-lg font-semibold text-slate-50">
+                <h3 className="mt-1 text-lg font-semibold text-foreground">
                   {entry.role} · {entry.company}
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm text-slate-400">
+                <ul className="mt-3 space-y-2 text-sm text-foreground-muted">
                   {entry.achievements.map((achievement) => (
                     <li key={achievement} className="flex gap-2">
                       <span aria-hidden="true" className="text-accent">
