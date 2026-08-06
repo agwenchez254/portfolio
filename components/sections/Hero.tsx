@@ -2,6 +2,7 @@ import { Mail } from "lucide-react";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
+import { LaptopCodeVisual } from "@/components/ui/LaptopCodeVisual";
 import { MouseSpotlight } from "@/components/ui/MouseSpotlight";
 import { profile } from "@/lib/data";
 
@@ -59,6 +60,12 @@ export function Hero() {
             <a href={`mailto:${profile.email}`} aria-label="Email" className="text-foreground-muted hover:text-accent">
               <Mail size={20} />
             </a>
+          </div>
+        </FadeIn>
+
+        <FadeIn delay={0.5}>
+          <div className="mt-14">
+            <LaptopCodeVisual />
           </div>
         </FadeIn>
       </div>
