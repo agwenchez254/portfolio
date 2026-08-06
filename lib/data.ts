@@ -203,24 +203,29 @@ export const experience: ExperienceEntry[] = [
 
 // TODO: replace with real recommendations copied from
 // https://www.linkedin.com/in/enock-agwera-863595181/ (quote, name, title).
+// avatarUrl values are generic placeholder headshots (i.pravatar.cc) standing
+// in for real photos until the quotes above are replaced.
 export const testimonials: Testimonial[] = [
   {
     id: "placeholder-1",
     quote: "Placeholder — paste a real LinkedIn recommendation here.",
     name: "Add name",
     title: "Add title · Company",
+    avatarUrl: "https://i.pravatar.cc/150?img=12",
   },
   {
     id: "placeholder-2",
     quote: "Placeholder — paste a second real LinkedIn recommendation here.",
     name: "Add name",
     title: "Add title · Company",
+    avatarUrl: "https://i.pravatar.cc/150?img=33",
   },
   {
     id: "placeholder-3",
     quote: "Placeholder — paste a third real LinkedIn recommendation here.",
     name: "Add name",
     title: "Add title · Company",
+    avatarUrl: "https://i.pravatar.cc/150?img=47",
   },
 ];
 
@@ -228,7 +233,7 @@ export const pricingTiers: PricingTier[] = [
   {
     id: "audit",
     name: "Audit & Strategy",
-    price: "$1,500",
+    price: "KSh 150,000",
     billingNote: "one-time",
     description: "A focused technical audit for teams who need clarity before committing to a build.",
     features: [
@@ -242,7 +247,7 @@ export const pricingTiers: PricingTier[] = [
   {
     id: "sprint",
     name: "Feature Sprint",
-    price: "From $6,000",
+    price: "From KSh 650,000",
     billingNote: "per sprint",
     description: "A scoped 2–4 week sprint to design, build, and ship one high-impact feature or integration.",
     features: [
@@ -258,7 +263,7 @@ export const pricingTiers: PricingTier[] = [
   {
     id: "embedded",
     name: "Embedded Engineer",
-    price: "From $8,000",
+    price: "From KSh 900,000",
     billingNote: "per month",
     description: "Ongoing senior engineering capacity embedded in your team, for sustained product velocity.",
     features: [
@@ -272,7 +277,7 @@ export const pricingTiers: PricingTier[] = [
   {
     id: "care",
     name: "Maintenance & Support",
-    price: "From $500",
+    price: "From KSh 60,000",
     billingNote: "per month",
     description: "Lightweight, ongoing coverage to keep an existing product healthy, secure, and up to date.",
     features: [

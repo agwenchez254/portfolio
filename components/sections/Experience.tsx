@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SamuraiReveal } from "@/components/ui/SamuraiReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { experience } from "@/lib/data";
 
@@ -6,13 +7,13 @@ export function Experience() {
   return (
     <section id="experience" aria-label="Work experience" className="py-24">
       <div className="mx-auto max-w-4xl px-6">
-        <FadeIn>
+        <SamuraiReveal>
           <SectionHeading
             eyebrow="Career"
             title="Experience & impact"
             description="Roles where I owned outcomes, not just tickets."
           />
-        </FadeIn>
+        </SamuraiReveal>
 
         <ol className="mt-12 space-y-10 border-l border-border-strong pl-8">
           {experience.map((entry, index) => (

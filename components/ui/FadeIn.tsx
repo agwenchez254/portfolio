@@ -17,7 +17,7 @@ export function FadeIn({ children, delay = 0, className }: FadeInProps) {
       className={className}
       initial={shouldReduceMotion ? undefined : { opacity: 0, y: 24 }}
       whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: false, margin: "-80px" }}
       transition={{ duration: 0.5, delay, ease: "easeOut" }}
     >
       {children}

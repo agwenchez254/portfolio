@@ -1,5 +1,6 @@
 import { FadeIn } from "@/components/ui/FadeIn";
 import { FloatingTechBadges } from "@/components/ui/FloatingTechBadges";
+import { SamuraiReveal } from "@/components/ui/SamuraiReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { skillCategories } from "@/lib/data";
 
@@ -9,13 +10,13 @@ export function Skills() {
       <FloatingTechBadges />
 
       <div className="relative mx-auto max-w-6xl px-6">
-        <FadeIn>
+        <SamuraiReveal>
           <SectionHeading
             eyebrow="Toolbox"
             title="Tech stack & skills"
             description="Tools I reach for daily, organized by where they sit in the stack."
           />
-        </FadeIn>
+        </SamuraiReveal>
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {skillCategories.map((category, index) => (

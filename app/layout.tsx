@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Orbitron } from "next/font/google";
 import { CursorRipple } from "@/components/ui/CursorRipple";
 import { CursorTrail } from "@/components/ui/CursorTrail";
-import { SamuraiScrollWidget } from "@/components/ui/SamuraiScrollWidget";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <CursorRipple />
         <CursorTrail />
-        <SamuraiScrollWidget />
       </body>
     </html>
   );

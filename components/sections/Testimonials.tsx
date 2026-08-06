@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { Quote, Star } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { SamuraiReveal } from "@/components/ui/SamuraiReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { testimonials } from "@/lib/data";
 
@@ -50,13 +52,13 @@ export function Testimonials() {
   return (
     <section id="testimonials" aria-label="Recommendations" className="py-24">
       <div className="mx-auto max-w-6xl px-6">
-        <FadeIn>
+        <SamuraiReveal>
           <SectionHeading
             eyebrow="Recommendations"
             title="What colleagues say"
             description="A few words from people I've shipped banking and lending platforms with."
           />
-        </FadeIn>
+        </SamuraiReveal>
 
         <FadeIn delay={0.1}>
           <div
@@ -68,21 +70,39 @@ export function Testimonials() {
             className="mt-12 flex gap-6 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {loopItems.map((testimonial, i) => (
-              <figure
+              <motion.figure
                 key={`${testimonial.id}-${i}`}
-                className="w-[85vw] shrink-0 rounded-2xl border border-border bg-surface/60 p-8 backdrop-blur sm:w-[26rem]"
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.2, ease: "easeOut" }}
+                className="relative w-[85vw] shrink-0 rounded-2xl border border-border bg-surface/60 p-8 backdrop-blur transition-colors hover:border-accent/40 sm:w-[26rem]"
               >
-                <blockquote className="text-lg leading-relaxed text-foreground">
+                <Quote aria-hidden="true" size={32} className="text-accent/30" />
+
+                <blockquote className="mt-2 text-lg leading-relaxed text-foreground">
                   &ldquo;{testimonial.quote}&rdquo;
                 </blockquote>
+
+                <div className="mt-4 flex items-center gap-1" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, starIndex) => (
+                    <Star
+                      key={starIndex}
+                      aria-hidden="true"
+                      size={14}
+                      className="fill-accent-3 text-accent-3"
+                    />
+                  ))}
+                </div>
+
                 <figcaption className="mt-6 flex items-center gap-3">
-                  <Avatar name={testimonial.name} src={testimonial.avatarUrl} />
+                  <div className="rounded-full ring-2 ring-accent/30">
+                    <Avatar name={testimonial.name} src={testimonial.avatarUrl} size={56} />
+                  </div>
                   <div>
                     <p className="font-semibold text-foreground">{testimonial.name}</p>
                     <p className="text-sm text-foreground-muted">{testimonial.title}</p>
                   </div>
                 </figcaption>
-              </figure>
+              </motion.figure>
             ))}
           </div>
         </FadeIn>
